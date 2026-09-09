@@ -1,0 +1,88 @@
+version: '3.9'
+
+services:
+
+  node-app:
+    build: ./server
+    container_name: nmian-app
+    ports:
+      - "${PORT}:${PORT}"
+    volumes:
+      - app-data:/app/data/db
+    restart: always    
+    healthcheck:
+    test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+    interval: 10s
+    timeout: 5s
+    retries: 3
+    depends_on:
+      - mongo
+      - redis
+
+  mongo:
+    image: mongo
+    container_name: mongo-db
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    
+
+  redis:
+    image: redis
+    container_name: redis-cache
+    ports:
+      - "6379:6379"
+
+    networks:
+      - app-network
+
+volumes:
+  app-data:
+  mongo-data:
+
+
+  networks:
+  app-network:
+
+
+
+
+
+
+
+# version: "3.9"
+
+# services:
+#   server:
+#     image: node:20
+#     command: node app.js
+#     working_dir: /app
+#     volumes:
+#       - ./server:/app   # Mount local "server" folder
+#     ports:
+#       - "3000:3000"
+#     restart: "no"
+
+
+# version: "3.8"
+
+# services:
+#   node-app:
+#     build: ./server
+#     container_name: node_app
+#     ports:
+#       - "9000:9000"
+
+
+
+# version: '3.8'
+
+
+
+# services:
+#    node_app:
+#    build: ./server
+#    container_name: jugalnode
+#    ports:
+#     -9000:9000

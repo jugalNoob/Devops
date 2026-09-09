@@ -1,0 +1,56 @@
+variable:
+port: 9000
+
+
+stages:
+ - build 
+ - run 
+ - deploy
+
+buildnode:
+ 
+ stage: build 
+ image: node:18
+ script:
+ - echo 'instal node js'
+ - cd server
+ - npm install 
+ artfict:
+ path:
+ -  server/dist 
+
+
+runingstage:
+  stage: run 
+  image: node:18 
+  script:
+  - echo 'runing node.js'
+  - cd server
+  - node app.js 
+  - curl 'htt://localhost:$port/home'
+  - sleep 2 
+
+
+# // This Run paraller in cicd
+deploysdock:
+ stage:  deploy
+ image: docker 
+ serveric:
+ - dockerbind 
+ script:
+ - echo 'run docker build'
+ - docker docker build -t noide:1 . 
+
+
+
+deploysdock:
+ stage:  deploy
+ image: docker 
+ serveric:
+ - dockerbind 
+ script:
+ - echo 'run docker build'
+ - docker run -d -p 9000:9000 node:1 . 
+
+
+

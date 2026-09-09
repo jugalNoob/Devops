@@ -1,0 +1,63 @@
+
+
+stages:
+  - build
+  - test
+  - deploy
+
+# Build Stage
+build-node:
+  stage: build
+  image: node:18
+  script:
+    - cd server
+    - npm install
+  artifacts:
+    paths:
+      - server/dist
+
+# Test Stage
+test-node:
+  stage: test
+  image: node:18
+  script:
+    - echo "Running Node.js"
+    - echo   $NODE_ENV  
+    - cd server
+    - node index.js &       # Run server in background
+    - sleep 2               # Wait for server to start
+    - curl http://localhost:$SERVER_PORT/home
+
+# # Deploy Stage
+# deploy-node:
+#   stage: deploy
+#   image: node:18
+#   script:
+#     - cd server
+#     - node index.js &       # start server in background
+#     - sleep 2               # give it time to start
+#     - curl http://localhost:$SERVER_PORT/home
+
+
+docker_build:
+  stage: docker
+  image: docker:25
+  services:
+    - docker:25-dind
+  script:
+    - cd server
+    - docker build -t mynodeapp:latest .
+
+
+deploy_app:
+  stage: deploy
+  image: docker:25
+  script:
+    - cd server
+     - docker run -d -p 3000:3000 mynodeapp:latest
+     - docker ps
+  environment:
+    name: production
+
+
+

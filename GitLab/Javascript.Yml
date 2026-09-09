@@ -1,0 +1,22 @@
+# stages:
+#   - run
+
+# run:
+#   stage: run
+#   image: node:18
+#   script:
+#    - echo 'my new javscript file'
+#    - cd simple 
+#    - node index.js
+
+
+
+stages:
+  -run
+run:
+  stage: run
+  image: node:18
+  script:
+  - echo 'create a js file'
+  - cd simple 
+  - node index.js

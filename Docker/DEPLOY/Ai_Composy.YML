@@ -1,0 +1,25 @@
+If your AI model is also Dockerized
+
+You can have:
+
+version: '3.9'
+
+services:
+  node:
+    build: ./node
+    container_name: nodecode
+    ports:
+      - "3000:3000"
+    depends_on:
+      - redisdb
+
+  redisdb:
+    image: redis:latest
+    container_name: redis
+
+  ai:
+    image: your-ai-model
+
+Then Node can communicate with the AI service using its Compose service name, e.g.:
+
+http://ai:8000

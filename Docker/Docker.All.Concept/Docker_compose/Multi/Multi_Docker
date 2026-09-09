@@ -1,0 +1,15 @@
+services:
+
+  api:
+    build: ./api
+    container_name: node-api
+    ports:
+      - "5000:5000"
+
+    environment:
+      MONGO_URL: mongodb://mongo:27017/login
+      KAFKA_BROKER: kafka:9092
+    restart: unless-stopped
+    depends_on:
+      - mongo
+      - kafka

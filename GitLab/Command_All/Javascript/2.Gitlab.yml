@@ -1,0 +1,53 @@
+variables:
+  NODE_ENV: "test"
+  SERVER_PORT: "9000"
+
+stages:
+  - run
+  - test
+  - docker
+
+run-stage:
+  stage: run
+  timeout: 5m
+
+  image: node:18
+
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+  cache:
+    paths:
+      - server/node_modules/
+
+  artifacts:
+    paths:
+      - dist/
+
+  before_script:
+    - echo "Starting Node.js application"
+
+  script:
+    - echo "name tes"
+    - cd simple
+    - npm install
+    - node app.js &
+
+  environment:
+    name: node-app
+    url: http://localhost:9000
+
+  retry: 2
+
+test-github:
+  stage: test
+
+  image: node:18
+
+  script:
+    - echo "test running"
+    - cd server
+    - npm install
+    - node app.js &
+    - sleep 5
+    - curl http://localhost:$SERVER_PORT

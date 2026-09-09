@@ -1,0 +1,11 @@
+services:
+
+nodeapp:
+    build: ./node
+    ports:
+      - "5000:5000"
+    container_name: main
+    depends_on:
+      - mongo
+      - redisss
+      - kafka

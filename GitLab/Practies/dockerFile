@@ -1,0 +1,49 @@
+FROM node:22 AS builder 
+WORKDIR /app 
+COPY  package*.json .
+RUN npm install
+COPY  . .  
+
+FROM node:22-aplhine 
+WORKDIR /app 
+COPY  --from=builder /app /app 
+EXPOSE 9000
+CMD [ "node",'app.js' ] 
+
+# FROM node:18 AS builfer
+# WORKDIR /app 
+# COPY  package*.json . 
+# RUN npm install 
+# COPY  . .
+# FROM node:18-alphin
+# WORKDIR /app 
+# COPY from=build /app /app 
+# EXPOSE 9000
+# CMD [ "mode" , 'app.js' ]
+
+
+
+# What your multi-stage Dockerfile does
+# Stage 1: builder
+# ────────────────
+# node:22
+#    ↓
+# WORKDIR /app
+#    ↓
+# copy package.json
+#    ↓
+# npm install
+#    ↓
+# copy application
+
+# Then:
+
+# Stage 2: production
+# ───────────────────
+# node:22-alpine
+#    ↓
+# copy /app from builder
+#    ↓
+# EXPOSE 9000
+#    ↓
+# node app.js

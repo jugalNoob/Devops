@@ -1,0 +1,38 @@
+variables:
+  NODE_ENV: "test"
+  SERVER_PORT: "9000"
+
+
+
+stages:
+  - build
+  - test
+  - deploy
+
+# Build Stage
+build-node:
+  stage: build
+  image: node:18
+  rules:
+    - if: '$CI_COMMIT_BRANCH=="main"' 
+
+  only:
+    - main
+  script:
+    - cd server
+    - npm install
+  artifacts:
+    paths:
+      - server/dist
+
+# Test Stage
+test-node:
+  stage: test
+  image: node:18
+  script:
+    - echo "Running Node.js"
+    - echo   $NODE_ENV  
+    - cd server
+    - node index.js &       # Run server in background
+    - sleep 2               # Wait for server to start
+    -  curl http://localhost:$SERVER_PORT/home

@@ -1,0 +1,49 @@
+image: node:18
+
+variables:
+  NODE_ENV: "test"
+
+stages:
+  - install
+  - test
+  - build
+  - deploy
+
+cache:
+  paths:
+    - node_modules/
+
+install-job:
+  stage: install
+
+  script:
+    - npm install
+
+test-job:
+  stage: test
+
+  script:
+    - npm test
+
+build-job:
+  stage: build
+
+  script:
+    - npm run build
+
+  artifacts:
+    paths:
+      - dist/
+
+deploy-job:
+  stage: deploy
+
+  only:
+    - main
+
+  script:
+    - echo "Deploying application"
+
+  environment:
+    name: production
+    url: https://example.com

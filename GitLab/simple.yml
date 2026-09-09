@@ -1,0 +1,24 @@
+stages:
+  -build
+  -run
+  -test
+  -deploy
+
+build:
+  stage: build
+  script: 
+   - echo 'my build user app'
+
+run:
+  stage: run
+  script: 
+    - echo 'run run app'
+
+test:
+  stage: test
+   - echo 'run test app '
+
+deploy:
+  stage: deploy
+  script:
+  - echo 'deploy your app'

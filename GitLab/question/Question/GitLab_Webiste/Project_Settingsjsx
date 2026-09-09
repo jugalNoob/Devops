@@ -1,0 +1,306 @@
+.
+
+🔧 GitLab Project → Settings (FULL EXPLANATION)
+
+Think of Settings as the control panel of your project.
+
+Project
+ └── Settings
+      ├── General
+      ├── Integrations
+      ├── Webhooks
+      ├── Access Tokens
+      ├── Repository
+      ├── Merge Requests
+      ├── CI/CD
+      ├── Packages & Registries
+      ├── Monitor
+      └── Usage Quotas
+
+
+
+      1️⃣ General (Basic Project Configuration)
+📌 What it controls
+
+Project name & description
+
+Visibility (Private / Internal / Public)
+
+Default branch
+
+Project features (issues, wiki, CI)
+
+🔧 Common things you do here
+
+Rename project
+
+Change default branch (main)
+
+Enable / disable features
+
+🧠 Example
+Project Name: user-service
+Visibility: Private
+Default Branch: main
+
+
+👉 Interview line:
+
+General settings control metadata and project-level behavior.
+
+2️⃣ Integrations (Connect External Tools)
+📌 What it is
+
+Connect GitLab with third-party tools.
+
+🔧 Popular integrations
+
+Jira (issue tracking)
+
+Slack / MS Teams (notifications)
+
+Jenkins
+
+Kubernetes
+
+SonarQube
+
+🧠 Example
+GitLab → Slack
+When pipeline fails → Send message to Slack
+
+
+👉 Why needed?
+
+Team notifications
+
+Monitoring
+
+Quality gates
+
+3️⃣ Webhooks (Event → HTTP Call)
+📌 What it is
+
+Send real-time events from GitLab to another system.
+
+🔧 Events triggered
+
+Push
+
+Merge request
+
+Pipeline status
+
+Job status
+
+🧠 Architecture
+GitLab Event
+   ↓
+HTTP POST
+   ↓
+Your Server / CI Tool
+
+🧠 Example
+
+On code push → trigger deployment server
+
+On merge → notify backend system
+
+👉 Interview line:
+
+Webhooks enable event-driven architecture.
+
+4️⃣ Access Tokens (Authentication)
+📌 What it is
+
+Tokens to access GitLab APIs securely.
+
+🔧 Types
+
+Project Access Token
+
+Personal Access Token
+
+Group Access Token
+
+🧠 Example use cases
+
+CI pipeline pushing code
+
+External app reading repo
+
+Automation scripts
+
+Token Scope: read_repository, write_registry
+
+
+👉 Rule: Tokens = passwords → keep secret 🔒
+
+5️⃣ Repository (Source Code Rules)
+📌 What it controls
+
+Branch protection
+
+Push rules
+
+Default branch
+
+File size limits
+
+🔧 Important features
+
+Protect main branch
+
+Restrict force push
+
+Require MR for changes
+
+🧠 Example
+main branch:
+- No direct push
+- Only via Merge Request
+
+
+👉 Production best practice ✔
+
+6️⃣ Merge Requests (Code Review Rules)
+📌 What it controls
+
+Approval rules
+
+Who can merge
+
+Pipelines required before merge
+
+🔧 Key settings
+
+Minimum approvals (e.g., 2)
+
+Require pipeline success
+
+Resolve discussions
+
+🧠 Example
+Before merge:
+✔ 2 approvals
+✔ All tests pass
+
+
+👉 This prevents broken code in production
+
+7️⃣ CI/CD (Pipelines & Runners) 🔥
+📌 What it controls
+
+Pipeline behavior
+
+Variables (secrets)
+
+Runners
+
+Auto DevOps
+
+🔧 Common things here
+
+Add environment variables
+
+Configure runners
+
+Cache & artifacts
+
+Deployment environments
+
+🧠 Example
+DB_PASSWORD=******
+NODE_ENV=production
+
+
+👉 Interview line:
+
+CI/CD settings manage pipeline execution and deployment.
+
+8️⃣ Packages & Registries (Artifacts Storage)
+📌 What it is
+
+GitLab as package storage
+
+🔧 Supported registries
+
+Docker images
+
+npm packages
+
+Maven, PyPI, Helm
+
+🧠 Example
+docker push registry.gitlab.com/app/image
+
+
+👉 Helps with:
+
+Versioning
+
+Dependency control
+
+Secure artifact storage
+
+9️⃣ Monitor (Observability)
+📌 What it does
+
+Track application health.
+
+🔧 Features
+
+Metrics
+
+Error tracking
+
+Tracing
+
+Alerts
+
+🧠 Architecture
+App → Metrics → GitLab → Dashboard
+
+🧠 Example
+
+CPU usage
+
+Response time
+
+Error rate
+
+👉 Useful in production environments
+
+🔟 Usage Quotas (Limits & Billing)
+📌 What it shows
+
+CI minutes usage
+
+Storage usage
+
+Pipeline limits
+
+🧠 Example
+CI Minutes Used: 80 / 400
+Storage Used: 2GB / 10GB
+
+
+👉 Prevents overuse & unexpected costs
+
+🔁 Big Picture (Simple Words)
+Settings =
+Who can access
+How code flows
+How CI/CD runs
+How integrations work
+How production is protected
+
+🎯 Interview One-Liners (Must Remember)
+
+✔ General controls project identity
+✔ Integrations connect external tools
+✔ Webhooks enable event-driven systems
+✔ Access tokens secure automation
+✔ Repository protects code
+✔ Merge requests enforce quality
+✔ CI/CD automates build & deploy

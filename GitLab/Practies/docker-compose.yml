@@ -1,0 +1,23 @@
+version: '45'
+
+services:
+  nodeapp:
+    build: ./server
+    ports:
+      - "9000:9000"
+    container_name: main
+    depends_on:
+      - mongo
+      - redis
+
+  mongo:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    container_name: mongodb
+  
+  redis:
+    image: redis:lastest 
+    ports:
+      - '6317:63177'
+    container_name: redis
